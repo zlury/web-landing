@@ -1,0 +1,118 @@
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("plus-jakarta-sans.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+::selection {
+    background: #000;
+    color: #fff;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #fff;
+    color: #000;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 4rem 1.5rem;
+    text-align: center;
+}
+
+img {
+    display: block;
+    width: auto;
+}
+
+.icon {
+    height: 8rem;
+}
+
+.wordmark {
+    height: 3rem;
+    margin: 0 auto 1.5rem;
+}
+
+h1 {
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+.button {
+    margin-top: 0.5rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid #000;
+    border-radius: 18px;
+    corner-shape: squircle;
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.025em;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.button:hover {
+    background: #fff;
+    color: #000;
+}
+
+.button:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+    .icon {
+        height: 10rem;
+    }
+
+    .wordmark {
+        height: 3.5rem;
+    }
+
+    h1 {
+        font-size: 3.75rem;
+    }
+
+    .button {
+        font-size: 1.125rem;
+    }
+}
+
+@media (min-width: 768px) {
+    main {
+        gap: 2.5rem;
+        padding-block: 6rem;
+    }
+
+    .icon {
+        height: 12rem;
+    }
+
+    h1 {
+        font-size: 4.5rem;
+    }
+}
