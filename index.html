@@ -4,20 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>zlury — Minimalist Creative Studio</title>
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Bagel Fat One and Inter Fonts -->
+    <!-- Load Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
-                        display: ['"Bagel Fat One"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
                         black: '#000000',
@@ -27,6 +27,12 @@
             }
         }
     </script>
+    <style>
+        .btn-squircle {
+            border-radius: 18px;
+            corner-shape: squircle;
+        }
+    </style>
 </head>
 <body class="bg-white text-black font-sans antialiased selection:bg-black selection:text-white min-h-screen flex items-center justify-center">
 
@@ -34,20 +40,16 @@
     <main class="w-full max-w-4xl mx-auto px-6 py-16 md:py-24">
         <!-- Centered Hero Section -->
         <section class="flex flex-col items-center text-center gap-8 md:gap-10">
-            <!-- Circular Logo Mark -->
+            <!-- Logo Mark -->
             <div class="shrink-0">
-                <img
-                    src="icon.png"
-                    alt="zlury brand mark"
-                    class="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full object-cover"
-                >
+                <img src="icon.svg" alt="" class="h-32 sm:h-40 md:h-48 w-auto">
             </div>
 
             <!-- Wordmark & Headline -->
             <div class="max-w-2xl">
-                <span class="font-sans font-extrabold text-2xl sm:text-3xl tracking-tight leading-none block mb-4">zlury</span>
-                <h1 class="font-display font-normal text-4xl sm:text-6xl md:text-7xl tracking-normal leading-[1.05] uppercase">
-                    CLARITY AT<br>EVERY PIXEL
+                <img src="wordmark.svg" alt="zlury" class="h-12 sm:h-14 w-auto mx-auto mb-6">
+                <h1 class="font-display font-light text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.05]">
+                    clarity at<br>every line
                 </h1>
             </div>
 
@@ -55,7 +57,7 @@
             <div class="pt-2">
                 <a
                     href="#moneybot"
-                    class="inline-flex items-center justify-center px-10 py-4 bg-black text-white border border-black rounded-full font-sans font-bold text-base sm:text-lg tracking-wide lowercase transition-colors duration-200 hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+                    class="btn-squircle inline-flex items-center justify-center px-10 py-4 bg-black text-white border border-black font-sans font-bold text-base sm:text-lg tracking-wide lowercase transition-colors duration-200 hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
                 >
                     moneybot
                 </a>
