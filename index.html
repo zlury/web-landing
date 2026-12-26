@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zlury — Minimalist Creative Studio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Bagel Fat One and Inter Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                        display: ['"Bagel Fat One"', 'sans-serif'],
+                    },
+                    colors: {
+                        black: '#000000',
+                        white: '#FFFFFF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-black font-sans antialiased selection:bg-black selection:text-white min-h-screen flex items-center justify-center">
+
+    <!-- Main Content -->
+    <main class="w-full max-w-4xl mx-auto px-6 py-16 md:py-24">
+        <!-- Centered Hero Section -->
+        <section class="flex flex-col items-center text-center gap-8 md:gap-10">
+            <!-- Circular Logo Mark -->
+            <div class="shrink-0">
+                <img
+                    src="icon.jpg"
+                    alt="zlury brand mark"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%22100%22 fill=%22%23FFFFFF%22/%3E%3Cpath d=%22M76 42c16 0 28 14 22 30-2 6-6 10-12 13 18-10 46-4 54 14 7 17-3 36-20 44-10 5-18 11-16 22 2 11 16 14 26 22 14 11 20 28 12 42-9 15-28 20-44 13-14-6-23-20-21-35 2-12 12-20 23-21 10-1 18 4 22 12 4 8 1 18-7 22-7 3-15 1-19-5%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%2224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 transform=%22translate(0 -18) scale(0.85) transform-origin=%27center%27%22/%3E%3C/svg%3E';"
+                    class="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full object-cover"
+                >
+            </div>
+
+            <!-- Wordmark & Headline -->
+            <div class="max-w-2xl">
+                <span class="font-sans font-extrabold text-2xl sm:text-3xl tracking-tight leading-none block mb-4">zlury</span>
+                <h1 class="font-display font-normal text-4xl sm:text-6xl md:text-7xl tracking-normal leading-[1.05] uppercase">
+                    CLARITY AT EVERY PIXEL
+                </h1>
+            </div>
+
+            <!-- Single Primary Action Button -->
+            <div class="pt-2">
+                <a
+                    href="#moneybot"
+                    class="inline-flex items-center justify-center px-10 py-4 bg-black text-white border border-black rounded-sm font-sans font-bold text-base sm:text-lg tracking-wide lowercase transition-colors duration-200 hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+                >
+                    moneybot
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
