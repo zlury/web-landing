@@ -12,11 +12,6 @@
     margin: 0;
 }
 
-::selection {
-    background: #000;
-    color: #fff;
-}
-
 body {
     display: flex;
     align-items: center;
@@ -25,6 +20,8 @@ body {
     background: #fff;
     color: #000;
     font-family: "Plus Jakarta Sans", sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -74,14 +71,11 @@ h1 {
     transition: background-color 0.2s, color 0.2s;
 }
 
-.button:hover {
+.button:hover,
+.button:focus-visible {
     background: #fff;
     color: #000;
-}
-
-.button:focus-visible {
-    outline: 2px solid #000;
-    outline-offset: 2px;
+    outline: none;
 }
 
 @media (min-width: 640px) {
