@@ -36,4 +36,6 @@ The `MX`, `TXT` and `_domainkey` records belong to Proton Mail and Google verifi
 
 - The Content Security Policy only allows styles, fonts and images from this site. Scripts, inline styles and third-party resources are blocked, so adding any of them means updating the policy in `site/index.html`.
 - GitHub Actions are pinned to commit SHAs. Dependabot opens monthly PRs to update them.
+- Every PR and push to `main` runs `.github/workflows/security.yml`: gitleaks over the full git history, zizmor on the workflows, and basic file checks.
+- The same checks run before each commit. Enable them once per clone with `brew install pre-commit && pre-commit install`.
 - GitHub Pages cannot send custom response headers, so `X-Frame-Options`, `frame-ancestors` and `X-Content-Type-Options` are not set. Setting them needs a proxy or a different host.
