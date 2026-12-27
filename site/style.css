@@ -13,10 +13,11 @@
 }
 
 body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
     min-height: 100vh;
+    min-height: 100svh;
     background: #fff;
     color: #000;
     font-family: "Plus Jakarta Sans", sans-serif;
@@ -26,12 +27,23 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Faint dot grid, fading out from the center. */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle, rgb(0 0 0 / 12%) 1px, transparent 1.5px) center / 24px 24px;
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
 main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
-    padding: 4rem 1.5rem;
+    justify-content: center;
+    padding: 3rem 1.5rem 1.5rem;
     text-align: center;
 }
 
@@ -40,73 +52,141 @@ img {
     width: auto;
 }
 
+/* Heights also follow the viewport height, so the hero fits short screens. */
 .icon {
-    height: 8rem;
-}
-
-.wordmark {
-    height: 3rem;
-    margin: 0 auto 1.5rem;
+    height: clamp(6rem, 24vh, 12rem);
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards, breathe 7s ease-in-out 0.8s infinite;
 }
 
 h1 {
-    font-size: 2.25rem;
+    margin-top: clamp(1rem, 3vh, 1.75rem);
+}
+
+.wordmark {
+    height: clamp(3.75rem, 2.75rem + 4vw, 5.5rem);
+}
+
+.tagline {
+    margin-top: clamp(0.75rem, 2vh, 1.25rem);
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
     font-weight: 300;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+}
+
+.tagline span {
+    font-weight: 500;
 }
 
 .button {
-    margin-top: 0.5rem;
-    padding: 1rem 2.5rem;
+    position: relative;
+    margin-top: clamp(1.5rem, 4.5vh, 2.5rem);
+    padding: 0.875rem 2rem;
     border: 1px solid #000;
-    border-radius: 18px;
-    corner-shape: squircle;
+    border-radius: 28px;
+    /* superellipse(2) = squircle: curvature -> 0 where the corner meets the straight
+       edges, so the join is G2-continuous. Without corner-shape support the fallback
+       above is a plain circular arc (G1 only). */
+    corner-shape: superellipse(2);
     background: #000;
     color: #fff;
-    font-weight: 700;
+    font-size: 1.0625rem;
+    font-weight: 600;
     line-height: 1.5;
-    letter-spacing: 0.025em;
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+
+.button span {
+    display: block;
+    transition: transform 0.25s;
+}
+
+.button svg {
+    position: absolute;
+    top: calc(50% - 8px);
+    right: 1.125rem;
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity 0.25s, transform 0.25s;
 }
 
 .button:hover,
 .button:focus-visible {
     background: #fff;
     color: #000;
-    outline: none;
+    transform: translateY(-2px);
 }
 
-@media (min-width: 640px) {
-    .icon {
-        height: 10rem;
-    }
+.button:hover span,
+.button:focus-visible span {
+    transform: translateX(-0.625rem);
+}
 
-    .wordmark {
-        height: 3.5rem;
-    }
+.button:hover svg,
+.button:focus-visible svg {
+    opacity: 1;
+    transform: none;
+}
 
-    h1 {
-        font-size: 3.75rem;
-    }
+.button:active {
+    transform: none;
+}
 
-    .button {
-        font-size: 1.125rem;
+.button:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 4px;
+}
+
+footer {
+    padding: 1.5rem;
+    color: #737373;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+h1,
+.tagline,
+.button,
+footer {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+h1 { animation-delay: 0.1s; }
+.tagline { animation-delay: 0.2s; }
+.button { animation-delay: 0.3s; }
+footer { animation-delay: 0.5s; }
+
+/* Phones in landscape. */
+@media (max-height: 480px) {
+    main { padding-block: 1rem 0; }
+    .icon { height: 5.5rem; }
+    h1 { margin-top: 0.75rem; }
+    .wordmark { height: 3rem; }
+    .tagline { margin-top: 0.5rem; font-size: 1.375rem; }
+    .button { margin-top: 1rem; padding-block: 0.625rem; }
+    footer { padding: 0.75rem; }
+}
+
+/* rise uses translate and breathe uses transform, so both can run on the icon. */
+@keyframes rise {
+    from {
+        opacity: 0;
+        translate: 0 1rem;
     }
 }
 
-@media (min-width: 768px) {
-    main {
-        gap: 2.5rem;
-        padding-block: 6rem;
+@keyframes breathe {
+    50% {
+        transform: translateY(-6px) scale(1.015);
     }
+}
 
-    .icon {
-        height: 12rem;
-    }
-
-    h1 {
-        font-size: 4.5rem;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
