@@ -80,11 +80,9 @@ h1 {
 }
 
 .button {
-    position: relative;
     margin-top: clamp(1.5rem, 4.5vh, 2.5rem);
     padding: 0.875rem 2rem;
-    border: 1px solid #000;
-    border-radius: 28px;
+    border-radius: 22px;
     /* superellipse(2) = squircle: curvature -> 0 where the corner meets the straight
        edges, so the join is G2-continuous. Without corner-shape support the fallback
        above is a plain circular arc (G1 only). */
@@ -95,43 +93,17 @@ h1 {
     font-weight: 600;
     line-height: 1.5;
     text-decoration: none;
-    transition: background-color 0.25s, color 0.25s, transform 0.25s;
-}
-
-.button span {
-    display: block;
-    transition: transform 0.25s;
-}
-
-.button svg {
-    position: absolute;
-    top: calc(50% - 8px);
-    right: 1.125rem;
-    opacity: 0;
-    transform: translateX(-0.5rem);
-    transition: opacity 0.25s, transform 0.25s;
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .button:hover,
 .button:focus-visible {
-    background: #fff;
-    color: #000;
-    transform: translateY(-2px);
-}
-
-.button:hover span,
-.button:focus-visible span {
-    transform: translateX(-0.625rem);
-}
-
-.button:hover svg,
-.button:focus-visible svg {
-    opacity: 1;
-    transform: none;
+    background: #1d1d1f;
 }
 
 .button:active {
-    transform: none;
+    background: #2c2c2e;
+    transform: scale(0.99);
 }
 
 .button:focus-visible {
